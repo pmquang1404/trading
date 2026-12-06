@@ -1,0 +1,40 @@
+{
+  "data": {
+    "GetKrxStockInfoBySymbols": {
+      "si": [
+        {
+          "symbol": "ACV",
+          "referencePrice": 35.6,
+          "matchPrice": 35.2,
+          "totalVolumeTraded": 32480,
+          "grossTradeAmount": 11.52283,
+          "tradingTime": "2026-11-27T07:38:00.265Z"
+        },
+        {
+          "symbol": "FPT",
+          "referencePrice": 43.5,
+          "matchPrice": 44.7,
+          "totalVolumeTraded": 1208190,
+          "grossTradeAmount": 542.34515,
+          "tradingTime": "2026-11-27T07:38:12.491Z"
+        },
+        {
+          "symbol": "PVS",
+          "referencePrice": 25,
+          "matchPrice": 27.5,
+          "totalVolumeTraded": 508900,
+          "grossTradeAmount": 133.94466,
+          "tradingTime": "2026-11-27T07:38:10.924Z"
+        },
+        {
+          "symbol": "SSI",
+          "referencePrice": 18.9,
+          "matchPrice": 19,
+          "totalVolumeTraded": 1216420,
+          "grossTradeAmount": 231.630885,
+          "tradingTime": "2026-11-27T07:38:12.12Z"
+        }
+      ]
+    }
+  }
+}

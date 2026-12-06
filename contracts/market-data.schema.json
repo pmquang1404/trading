@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://song.local/contracts/market-data.schema.json",
+  "title": "SÓNG normalized quote",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "instrumentId",
+    "symbol",
+    "exchange",
+    "currency",
+    "price",
+    "referencePrice",
+    "changePct",
+    "volume",
+    "volumeUnit",
+    "rvol",
+    "technicalScore",
+    "mode",
+    "freshness",
+    "session",
+    "feed",
+    "asOf",
+    "receivedAt",
+    "quoteVolume",
+    "volumePeriod",
+    "analysisAsOf",
+    "changePeriod"
+  ],
+  "$defs": {
+    "decimal": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+    },
+    "positiveDecimal": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/decimal"
+        },
+        {
+          "not": {
+            "pattern": "^0(\\.0+)?$"
+          }
+        }
+      ]
+    },
+    "nullableDecimal": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/decimal"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullablePrice": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/positiveDecimal"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    }
+  },
+  "properties": {
+    "instrumentId": {
+      "type": "string",
+      "minLength": 3
+    },
+    "symbol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exchange": {
+      "type": "string",
+      "minLength": 1
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{3,10}$"
+    },
+    "price": {
+      "$ref": "#/$defs/nullablePrice"
+    },
+    "referencePrice": {
+      "$ref": "#/$defs/nullablePrice"
+    },
+    "changePct": {
+      "type": ["number", "null"]
+    },
+    "volume": {
+      "$ref": "#/$defs/nullableDecimal"
+    },
+    "volumeUnit": {
+      "enum": ["share", "base", "contract", "none"]
+    },
+    "rvol": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "technicalScore": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "mode": {
+      "enum": ["demo", "live"]
+    },
+    "freshness": {
+      "enum": ["LIVE", "DELAYED", "EOD", "STALE", "UNAVAILABLE"]
+    },
+    "session": {
+      "enum": ["OPEN", "CLOSED", "UNKNOWN"]
+    },
+    "feed": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asOf": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/utc"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "receivedAt": {
+      "$ref": "#/$defs/utc"
+    },
+    "quoteVolume": {
+      "$ref": "#/$defs/nullableDecimal"
+    },
+    "volumePeriod": {
+      "enum": ["24h", "session", null]
+    },
+    "analysisAsOf": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/utc"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "changePeriod": {
+      "enum": ["24h", "previous-observation", null]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "freshness": {
+            "const": "UNAVAILABLE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "price": {
+            "type": "null"
+          },
+          "changePct": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "price": {
+            "$ref": "#/$defs/positiveDecimal"
+          },
+          "asOf": {
+            "$ref": "#/$defs/utc"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "demo"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "freshness": {
+            "not": {
+              "const": "LIVE"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

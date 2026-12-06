@@ -1,0 +1,14 @@
+{
+  "breakpoints": { "tablet": 768, "desktop": 1200, "wide": 1600 },
+  "compactHeight": 600,
+  "profiles": [
+    { "id": "mobile-compact", "label": "Mobile gọn", "width": 360, "height": 800 },
+    { "id": "mobile", "label": "Mobile", "width": 390, "height": 844 },
+    { "id": "tablet", "label": "Tablet dọc", "width": 768, "height": 1024 },
+    { "id": "tablet-landscape", "label": "Tablet ngang", "width": 1024, "height": 768 },
+    { "id": "desktop", "label": "Desktop", "width": 1440, "height": 900 },
+    { "id": "laptop-low", "label": "Laptop màn hình thấp", "width": 1366, "height": 768 },
+    { "id": "mobile-landscape", "label": "Mobile ngang", "width": 844, "height": 390 },
+    { "id": "wide", "label": "Màn hình rộng", "width": 1920, "height": 1080 }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SÓNG · Danh mục"
+  short_description: "Sổ giao dịch, P&L và quyền workspace"
+  default_prompt: "Dùng $trading-portfolio để xử lý danh mục theo sổ giao dịch, decimal chính xác và phạm vi cá nhân/workspace."

@@ -1,0 +1,12 @@
+{
+  "id":"demo-personal",
+  "name":"Danh mục dài hạn",
+  "currency":"VND",
+  "cash":"42500000",
+  "positions":[
+    {"instrumentId":"HOSE:FPT","quantity":"1000","remainingCost":"118000000","currency":"VND"},
+    {"instrumentId":"HOSE:HPG","quantity":"3000","remainingCost":"79500000","currency":"VND"},
+    {"instrumentId":"HOSE:MWG","quantity":"1500","remainingCost":"97500000","currency":"VND"},
+    {"instrumentId":"HOSE:VCB","quantity":"500","remainingCost":"45000000","currency":"VND"}
+  ]
+}

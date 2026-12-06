@@ -1,0 +1,41 @@
+/** Experimental public website data; no API credentials or private portfolio data. */
+export const vietnamDataConfig = {
+  catalog: {
+    source: 'dnse-catalog-experimental',
+    enabledEnv: 'DNSE_EXPERIMENTAL_ENABLED',
+    baseUrl: 'https://api.dnse.com.vn',
+    path: '/market-api/tickers',
+    pageSize: 100,
+    maxRows: 5_000,
+    maxPageBytes: 1_000_000,
+    ttlMs: 86_400_000,
+    failureMs: 60_000,
+    maxResults: 100,
+    searchLimit: 12,
+    debounceMs: 300,
+  },
+  trading: {
+    source: 'dnse-trading-experimental',
+    enabledEnv: 'VN_TRADING_EXPERIMENTAL_ENABLED',
+    providerEnv: 'VN_TRADING_SOURCE',
+    defaultProvider: 'dnse',
+    dnse: {
+      source: 'dnse-trading-experimental',
+      baseUrl: 'https://api.dnse.com.vn',
+      path: '/price-api/query',
+      board: 2,
+      volumeMultiplier: 10,
+    },
+    cafef: {
+      source: 'cafef-trading-experimental',
+      baseUrl: 'https://cafef.vn',
+      path: '/du-lieu/Ajax/PageNew/RealtimePricesHeader.ashx',
+    },
+    maxBytes: 100_000,
+    ttlMs: 30_000,
+    pollMs: 30_000,
+    failureMs: 60_000,
+    staleMs: 300_000,
+    earliestTimestamp: '2000-01-01T00:00:00Z',
+  },
+} as const;

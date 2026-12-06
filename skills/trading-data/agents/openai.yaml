@@ -1,0 +1,4 @@
+interface:
+  display_name: "SÓNG · Dữ liệu và bộ lọc"
+  short_description: "Chuẩn hóa feed và ngữ nghĩa bộ lọc thị trường"
+  default_prompt: "Dùng $trading-data để xử lý feed hoặc bộ lọc theo contract, nguồn miễn phí và trạng thái dữ liệu thực tế."

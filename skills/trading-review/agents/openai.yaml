@@ -1,0 +1,4 @@
+interface:
+  display_name: "SÓNG · Rà soát"
+  short_description: "Nghiệm thu theo bằng chứng và mức rủi ro"
+  default_prompt: "Dùng $trading-review để rà soát thay đổi, ghi lỗi có thể tái hiện và phân biệt kiểm chứng với giới hạn còn lại."

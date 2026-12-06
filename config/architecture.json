@@ -1,0 +1,181 @@
+{
+  "version": 2,
+  "application": "Next.js App Router + TypeScript",
+  "runtime": "Node.js >=20.9",
+  "boundaries": {
+    "routes": "apps/web/src/app",
+    "features": "apps/web/src/features",
+    "sharedUi": "apps/web/src/components",
+    "providerAdapters": "apps/web/src/lib/server/providers",
+    "marketService": "apps/web/src/lib/server/market-service.ts",
+    "domain": "apps/web/src/lib/domain",
+    "sharedContracts": "contracts",
+    "configuration": "config",
+    "humanDocumentation": "docs/human",
+    "agentInstructions": "docs/agents"
+  },
+  "dataFlow": [
+    "browser -> Next API route",
+    "API route -> market service",
+    "market service -> configured provider (DNSE chart requires explicit opt-in)",
+    "normalized contract -> UI"
+  ],
+  "rules": [
+    "Feature UI does not call provider URLs directly",
+    "Archive and test fixtures are not runtime imports",
+    "No mock fallback on network errors",
+    "Money uses exact decimals",
+    "Private portfolio stays browser-local until authenticated backend is implemented"
+  ],
+  "futureServices": {
+    "analytics": "FastAPI if needed",
+    "ledgerStorage": "PostgreSQL after backend authorization"
+  },
+  "responsive": {
+    "source": "config/responsive.json",
+    "cssSources": [
+      "apps/web/src/styles/foundation.css",
+      "apps/web/src/styles/application.css"
+    ],
+    "generated": "apps/web/src/app/layout.css",
+    "previewProfiles": "/dev/ui",
+    "viewportWorkspace": "AppShell flex 100dvh uses actual topbar height; ResizeObserver content-box -> --workspace-height; compactHeight -> --short media alias"
+  },
+  "marketOverview": {
+    "configuration": "config/market-overview.ts",
+    "renderer": "MarketOverviewChart: read-only Lightweight Charts area, daily full source history",
+    "api": "/api/market/history?instrumentId=...",
+    "sessionsApi": "/api/market/sessions?instrumentId=... (10 closed daily OHLCV observations)",
+    "valuationCapability": "config/valuation.ts -> /api/market/valuation?instrumentId=HOSE:VNINDEX -> IndexValuation; opt-in CafeF PE/PB/cap, unknown metric observation time; independent of quote/NAV",
+    "service": "apps/web/src/lib/server/price-history.ts",
+    "providers": "DNSE existing daily; Binance paginated daily; EIA REST with own key or official published XLS without key (daily observations, not OHLC)",
+    "documentationRoute": "/docs",
+    "documentationWhitelist": "config/documentation.ts",
+    "defaultRange": "1y for all overview markets; config/market-overview.ts.initialRange; independent of technical workspace",
+    "layout": "Viewport first stage: compact benchmarks/categories + desktop symbol list/chart; tablet/mobile native dialog; secondary trading/information panels below; short-height picker includes market groups",
+    "sessionConsumers": "MarketScreen -> useDailySessions -> SessionOverview + RecentSessions (one selected-symbol fetch)",
+    "referenceCharts": "Gold/Dow: ReferenceOverviewChart hosted Symbol Overview; config.referenceCharts; 1y default, separate data, US30 CFD label, no iframe read",
+    "stockTradingConsumers": "MarketScreen -> useStockTrading -> StockTradingStrip + StockTradingDetails (one selected-stock poll; whole response kept separate from Quote/NAV)"
+  },
+  "providers": [
+    "binance-public",
+    "gold-api",
+    "eia",
+    "dnse-chart-experimental",
+    "cafef-valuation-experimental"
+  ],
+  "dataSourceCatalog": "docs/agents/architecture/DATA_SOURCES.md",
+  "agentContinuity": {
+    "entry": "AGENTS.md",
+    "currentState": "docs/agents/CURRENT_STATE.md",
+    "changelog": "docs/agents/CHANGELOG.md",
+    "workflow": "docs/agents/WORKFLOW.md",
+    "decisions": "docs/agents/decisions",
+    "handoffTemplate": "docs/agents/templates/handoff.md",
+    "policy": "Update current state, changelog and affected canonical docs for behavior/API/contract/provider/architecture changes; date evidence and distinguish historical results from new verification"
+  },
+  "vietnamData": {
+    "configuration": "config/vietnam-data.ts",
+    "contracts": "VietnamStock / VietnamCatalogResponse / StockTradingResponse in contracts/domain.ts",
+    "normalizer": "apps/web/src/lib/domain/vietnam-data.ts",
+    "service": "apps/web/src/lib/server/vietnam-data.ts",
+    "catalogApi": "/api/instruments?query=...&exchange=...&offset=0&limit=20",
+    "tradingApi": "/api/market/trading?instrumentId=HOSE:FPT",
+    "catalogFlag": "DNSE_EXPERIMENTAL_ENABLED",
+    "tradingFlag": "VN_TRADING_EXPERIMENTAL_ENABLED",
+    "providerSelection": "VN_TRADING_SOURCE=dnse|cafef; default dnse, no automatic fallback",
+    "catalog": "DNSE website full pagination, listed STOCK on HOSE/HNX/UPCOM; 24h per-process cache; not automatic chart/portfolio capability",
+    "snapshot": "DNSE website GraphQL board2; price x1000 VND, volume x10 shares; tradingTime scalar ISO; independent of chart quote and candle volume",
+    "optionalCafeF": "price x1000 VND, Volume unchanged shares; invalid year0001 time -> null; last probe may503",
+    "cache": "snapshot30s/coalesce, failure60s, old receipt retained <=5min; browser30s visible; metadata max5000 rows/100 rows per page",
+    "humanGuide": "docs/human/data/VN_DATA_RUNTIME.md",
+    "serverTests": "npm run test:vn-data"
+  },
+  "dataConnectionGuide": "docs/human/data/DATA_CONNECTION_GUIDE.md",
+  "chartIntegration": {
+    "architecture": "docs/agents/architecture/CHART_DATA_INTEGRATION.md",
+    "humanGuide": "docs/human/data/DNSE_TRADINGVIEW_GUIDE.md",
+    "apiRenderer": "VN: KLineChart Pro 0.1.1 / core 9.8.12 in isolated same-origin iframe; other API charts: Lightweight Charts 5.3",
+    "engineConfig": "config/chart-engine.ts",
+    "engineSource": "apps/web/src/chart-engine; scripts/build-chart-engine.mjs produces ignored public assets",
+    "hostedWidget": "TradingView Advanced Chart external script with its own feed",
+    "vietnam": {
+      "idsConfig": "config/markets.ts vietnamInstrumentIds",
+      "endpointConfig": "config/market-data.ts dnse",
+      "enabledEnv": "DNSE_EXPERIMENTAL_ENABLED",
+      "history": "daily from earliest available source to present; minute recent window",
+      "stockPriceScale": "1000 -> VND; index points unchanged",
+      "adjustment": "unknown",
+      "routing": "All stocks-vn use API/local renderer, never hosted fallback; domain/chart-routing.ts; 10 catalog IDs"
+    },
+    "analysisTools": {
+      "config": "config/chart-tools.ts",
+      "drawingsStorage": "browser local; per symbol and interval",
+      "indicators": "EMA20/50, Bollinger20/2, RSI14 (closed current-frame candles)",
+      "vietnamFilters": "daily closed technicalSignal on SSI/VCI/FPT; index null",
+      "advancedChartsTemplate": "docs/agents/templates/advanced-charts-datafeed.md",
+      "advancedChartsRuntime": false,
+      "vietnamPro": "Pinned Pro full native toolbox/indicator picker; local per-frame drawings/settings, local position levels, PNG/CSV; no orders/background alerts"
+    }
+  },
+  "valuation": {
+    "configuration": "config/valuation.ts",
+    "provider": "apps/web/src/lib/server/providers/cafef.ts",
+    "service": "apps/web/src/lib/server/valuation-service.ts",
+    "cache": "apps/web/src/lib/server/valuation-cache.ts",
+    "normalizer": "apps/web/src/lib/domain/valuation.ts",
+    "contract": "IndexValuationResponse",
+    "enabledEnv": "CAFEF_EXPERIMENTAL_ENABLED",
+    "rights": "unknown; experimental personal evaluation, not default production feed",
+    "asOf": null,
+    "timestampPolicy": "receivedAt is fetch receipt; referenceDate is latest PE series date only, not current PB/cap observation date"
+  },
+  "chartNavigation": {
+    "configuration": "config/chart-groups.ts",
+    "groups": [
+      "vietnam",
+      "us",
+      "forex",
+      "crypto",
+      "commodities"
+    ],
+    "favorites": "separate scope with WatchlistPicker",
+    "url": "/charts?symbol=...&list=...&group=...",
+    "layout": "fixed category/search controls, only active category list scrolls; modal mobile",
+    "catalogPolicy": "Instrument.chartOnly is a widget mapping, not an API feed; excluded from snapshot/market/portfolio input"
+  },
+  "productPresentation": {
+    "technicalDetails": "/docs#system-data and Markdown only",
+    "investmentScreens": "freshness, time, unit, missing/stale notices; no provider IDs/cache notes/API banners",
+    "attribution": "retain required chart/widget credits and financial instrument distinctions"
+  },
+  "eiaPublished": {
+    "configuration": "config/market-data.ts.eia",
+    "normalizer": "apps/web/src/lib/domain/eia-published.ts",
+    "provider": "apps/web/src/lib/server/providers/eia-published.ts",
+    "parser": "SheetJS CE 0.20.3 official tarball; server only",
+    "limits": "2MB streamed file, 20000rows, fixed URL/series/unit/date validation",
+    "cache": "6h per-process, shared quote/history, preserve receivedAt",
+    "mode": "default without EIA_API_KEY including production; with key use REST API"
+  },
+  "portfolioHome": {
+    "configuration": "config/portfolio.ts; appConfig.homePath -> /portfolios/personal; navigation portfolio first",
+    "screen": "apps/web/src/features/portfolio/PortfolioScreen.tsx",
+    "domain": "apps/web/src/lib/domain/portfolio-overview.ts -> grouped per instrument/currency, full vs known partial values, NAV weights and exact edit cost",
+    "storage": "usePersonalData; unchanged version2; derived groups do not migrate saved lots",
+    "chart": "PortfolioPriceChart -> usePriceHistory -> /api/market/history; DailyPriceChart shared read-only renderer with Market; local-only CostBasis price line",
+    "privacy": "Only public symbol query in route/history requests; no personal amount/cost to upstream or hosted widget",
+    "layout": "Viewport stage; desktop list+chart; tablet/mobile dialog; mobile NAV/P&L priority; short overview in picker; details/allocation below",
+    "scope": "Current opening balances and cash; no trade ledger, realized/day P&L, NAV history, broker/auth or FX consolidation",
+    "guide": "docs/human/usage/PORTFOLIO_HOME.md",
+    "spec": "docs/agents/design/PORTFOLIO_HOME_SPEC.md"
+  },
+  "uiRhythm": {
+    "tokens": "config/theme/tokens.json -> rhythm, font.workspace-title, font.title-mobile",
+    "heading": "apps/web/src/components/ui/InstrumentHeading.tsx; PageHeading.page-heading-copy",
+    "styles": "src/styles/foundation.css + application.css reading rhythm block; generated layout.css",
+    "chartLegends": "src/chart-engine/frame.ts + locale.ts -> chart:build; label/value separators and token margins",
+    "guidance": "docs/agents/design/DESIGN_SYSTEM.md; docs/human/development/CUSTOMIZATION.md",
+    "scope": "Presentation only; provider/data/money/storage contracts unchanged"
+  }
+}

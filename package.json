@@ -1,0 +1,38 @@
+{
+  "name": "song-trading-workspace",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "workspaces": [
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "npm run tokens && npm run chart:build && npm --workspace @song/web run dev",
+    "build": "npm run tokens && npm run chart:build && npm --workspace @song/web run build",
+    "chart:build": "node scripts/build-chart-engine.mjs",
+    "start": "npm --workspace @song/web run start",
+    "tokens": "node scripts/build-tokens.mjs",
+    "check": "node scripts/check-project.mjs",
+    "typecheck": "npm --workspace @song/web run typecheck",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:vn-data": "node --conditions=react-server --import tsx --test tests/server/vietnam-data.test.ts",
+    "verify:api": "node --import tsx scripts/verify-live-api.ts",
+    "format": "prettier --write apps/web/src config contracts scripts tests apps/web/next.config.ts",
+    "verify:vnindex": "node --env-file=apps/web/.env.local --import tsx scripts/verify-vnindex.ts",
+    "verify:vn": "node --env-file=apps/web/.env.local --import tsx scripts/verify-vn.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

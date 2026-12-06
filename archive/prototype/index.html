@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>SÓNG — Không gian đầu tư</title>
+  <meta name="description" content="Prototype giao diện theo dõi đầu tư SÓNG. Dữ liệu mẫu để duyệt thiết kế, không phải báo giá thị trường.">
+  <link rel="stylesheet" href="/prototype/tokens.css">
+  <link rel="stylesheet" href="/prototype/styles.css">
+  <script type="module" src="/prototype/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+    <a class="brand" href="#market" aria-label="SÓNG, tổng quan thị trường"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M3 24 10 15l7 14L27 8l8 9"/></svg><span>SÓNG<small>INVESTMENT WORKSPACE</small></span></a>
+    <button class="workspace-switch" id="workspace-switch" aria-label="Đổi không gian làm việc"><span class="avatar">C</span><span><strong id="workspace-name">Không gian cá nhân</strong><small>Phiên trải nghiệm</small></span><span class="chevron">⌄</span></button>
+    <p class="nav-label">KHÔNG GIAN ĐẦU TƯ</p>
+    <nav id="main-nav"></nav>
+    <div class="sidebar-bottom"><div class="pilot-card"><span class="eyebrow">CÙNG XÂY DỰNG SÓNG</span><strong>Mỗi phản hồi tạo nên<br>một trải nghiệm tốt hơn.</strong><button class="text-button" id="feedback-open">Gửi góp ý</button></div><a class="settings-link" href="#settings"><span aria-hidden="true">⚙</span> Cài đặt & dữ liệu</a><p class="sidebar-version">Design preview <span>v0.1</span></p></div>
+  </aside>
+  <div class="mobile-scrim" id="mobile-scrim" hidden></div>
+  <div class="app-shell">
+    <header class="topbar"><div class="topbar-left"><button class="icon-button mobile-menu" id="menu-toggle" aria-label="Mở điều hướng" aria-expanded="false">☰</button><span class="breadcrumb">Không gian đầu tư <span>/</span> <strong id="breadcrumb-page">Thị trường</strong></span></div><div class="topbar-right"><button class="search-trigger" id="search-open" aria-label="Tìm mã cổ phiếu"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><span>Tìm mã cổ phiếu</span><kbd>/</kbd></button><span class="preview-tag">BẢN TRẢI NGHIỆM</span><span class="avatar user-avatar" aria-label="Người dùng mẫu">AN</span></div></header>
+    <div class="demo-banner"><span><strong>Dữ liệu mẫu</strong><span class="banner-detail"> · Phiên minh họa 20/11/2026 · Không phải báo giá thị trường</span></span><a href="#settings">Về dữ liệu</a></div>
+    <main id="main" tabindex="-1"><div class="initial-state">Đang tải bản mẫu giao diện…</div></main>
+    <footer class="app-footer"><span>SÓNG · Góc nhìn rõ hơn cho mỗi quyết định.</span><span>Prototype local · Không kết nối tài khoản đầu tư</span></footer>
+  </div>
+  <dialog id="search-dialog" class="search-dialog"><form method="dialog" class="dialog-title"><h2>Tìm cổ phiếu</h2><button class="icon-button" aria-label="Đóng tìm kiếm">×</button></form><label class="search-box"><span class="sr-only">Mã hoặc tên công ty</span><input id="symbol-search" placeholder="Ví dụ: FPT, HPG, ngân hàng…" autocomplete="off"></label><div id="search-results"></div><p class="dialog-note">Tìm trong 8 mã mẫu. Dùng Tab để chọn kết quả, Esc để đóng.</p></dialog>
+  <dialog id="feedback-dialog"><form id="feedback-form"><div class="dialog-title"><h2>Góp ý cho bản thiết kế</h2><button class="icon-button" type="button" data-close="feedback-dialog" aria-label="Đóng góp ý">×</button></div><p class="muted">Góp ý được giữ trong phiên demo này để xem luồng giao diện.</p><label class="field">Nội dung góp ý<textarea id="feedback-text" rows="4" required maxlength="1000" placeholder="Bạn muốn cải thiện điều gì?"></textarea></label><button class="button primary" type="submit">Ghi nhận trong demo</button></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

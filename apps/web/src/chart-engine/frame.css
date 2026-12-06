@@ -1,0 +1,66 @@
+html,
+body,
+#chart {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-panel);
+  color: var(--color-text);
+  font-family: var(--font-family);
+}
+* {
+  box-sizing: border-box;
+}
+#chart.klinecharts-pro[data-theme='dark'] {
+  --klinecharts-pro-primary-color: var(--color-accent);
+  --klinecharts-pro-background-color: var(--color-panel);
+  --klinecharts-pro-text-color: var(--color-text);
+  --klinecharts-pro-text-second-color: var(--color-muted);
+  --klinecharts-pro-border-color: var(--color-border);
+  --klinecharts-pro-hover-background-color: var(--color-panel-raised);
+  --klinecharts-pro-selected-color: var(--color-accent-soft);
+  --klinecharts-pro-popover-background-color: var(--color-panel-raised);
+  font-size: var(--font-label);
+}
+#chart .klinecharts-pro-period-bar {
+  overflow-x: auto;
+  white-space: nowrap;
+  font-size: var(--font-label);
+}
+#chart .klinecharts-pro-modal {
+  max-width: none;
+  max-height: none;
+}
+#chart .klinecharts-pro-modal .inner {
+  max-width: calc(100vw - var(--space-6));
+  max-height: calc(100vh - var(--space-6));
+  overflow: auto;
+}
+#chart .klinecharts-pro-period-bar .menu-container {
+  display: none;
+}
+#chart .klinecharts-pro-modal input {
+  color: var(--color-text);
+}
+#chart :focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+body[data-tools='false'] #chart .klinecharts-pro-drawing-bar {
+  display: none;
+}
+body[data-tools='false'] #chart .klinecharts-pro-widget {
+  width: 100% !important;
+}
+@media (--mobile) {
+  #chart .klinecharts-pro-period-bar .symbol {
+    display: none;
+  }
+  #chart .klinecharts-pro-period-bar {
+    font-size: var(--font-label);
+  }
+  #chart .klinecharts-pro-modal .inner {
+    width: calc(100vw - var(--space-4));
+  }
+}

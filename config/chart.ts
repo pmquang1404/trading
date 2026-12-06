@@ -1,0 +1,35 @@
+export const chartConfig = {
+  defaultView: 'tradingview' as const,
+  initialRanges: {
+    'stocks-vn': { id: '1y', days: 365 },
+    crypto: { id: 'all', days: null },
+    global: { id: 'all', days: null },
+  },
+  historyRanges: [
+    { label: '1 năm', days: 365 },
+    { label: '5 năm', days: 1825 },
+    { label: 'Toàn bộ lịch sử', days: null },
+  ],
+  minBarSpacing: 0.01,
+  widget: {
+    scriptUrl: 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js',
+    interval: 'D',
+    theme: 'dark',
+    style: '1',
+    locale: 'vi_VN',
+  },
+  storageKey: 'song-chart-preferences-v1',
+  defaults: {
+    version: 1 as const,
+    style: 'candles' as 'candles' | 'line',
+    volume: true,
+    emaFast: false,
+    emaSlow: false,
+    grid: true,
+    costBasis: true,
+    includeCostInScale: true,
+    bollinger: false,
+    rsi: false,
+    scaleMode: 'linear' as 'linear' | 'log' | 'percent',
+  },
+};

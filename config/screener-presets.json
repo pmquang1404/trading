@@ -1,0 +1,77 @@
+[
+  {
+    "id": "liquidity",
+    "label": "Thanh khoản nổi bật",
+    "description": "Volume từ 1 triệu cổ phiếu và RVOL từ 1,2; chỉ xét tập mã đang có dữ liệu.",
+    "allowStale": false,
+    "rules": [
+      {
+        "field": "volume",
+        "operator": "gte",
+        "value": 1000000
+      },
+      {
+        "field": "rvol",
+        "operator": "gte",
+        "value": 1.2
+      }
+    ]
+  },
+  {
+    "id": "trend",
+    "label": "Xu hướng tích cực",
+    "description": "Điểm kỹ thuật từ 65 và thay đổi giá không âm. Điểm không phải xác suất.",
+    "allowStale": false,
+    "rules": [
+      {
+        "field": "technicalScore",
+        "operator": "gte",
+        "value": 65
+      },
+      {
+        "field": "changePct",
+        "operator": "gte",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "id": "review-data",
+    "label": "Cần kiểm tra dữ liệu",
+    "description": "Liệt kê giá cũ hoặc chưa có giá để xem chất lượng dữ liệu.",
+    "allowStale": true,
+    "rules": [
+      {
+        "field": "freshness",
+        "operator": "in",
+        "value": ["STALE", "UNAVAILABLE"]
+      }
+    ]
+  },
+  {
+    "id": "vn-technical",
+    "label": "Điểm kỹ thuật từ 65",
+    "description": "SSI/VCI/FPT: quy tắc EMA, RSI và volume trên nến ngày đã đóng. Không yêu cầu % thay đổi giá khi nguồn thiếu nền so sánh.",
+    "allowStale": false,
+    "rules": [
+      {
+        "field": "technicalScore",
+        "operator": "gte",
+        "value": 65
+      }
+    ]
+  },
+  {
+    "id": "vn-rvol",
+    "label": "RVOL ngày từ 1,2",
+    "description": "Khối lượng nến ngày đã đóng so với 20 nến trước. Trường thiếu bị loại; không so nến phút với nền ngày.",
+    "allowStale": false,
+    "rules": [
+      {
+        "field": "rvol",
+        "operator": "gte",
+        "value": 1.2
+      }
+    ]
+  }
+]

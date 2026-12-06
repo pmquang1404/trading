@@ -1,0 +1,9 @@
+node_modules
+.next
+archive
+artifacts
+package-lock.json
+apps/web/src/app/theme.css
+tests/fixtures
+
+apps/web/src/app/layout.css

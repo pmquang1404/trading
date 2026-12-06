@@ -1,0 +1,80 @@
+{
+  "source": "https://www.eia.gov/dnav/pet/hist_xls/{RWTCd,RBRTEd}.xls",
+  "collectedOn": "2026-11-24",
+  "series": {
+    "RWTC": {
+      "headers": [
+        [
+          "Back to Contents",
+          "Data 1: Cushing, OK WTI Spot Price FOB (Dollars per Barrel)"
+        ],
+        [
+          "Sourcekey",
+          "RWTC"
+        ],
+        [
+          "Date",
+          "Cushing, OK WTI Spot Price FOB (Dollars per Barrel)"
+        ]
+      ],
+      "rows": [
+        [
+          31414,
+          25.56
+        ],
+        [
+          31415,
+          26
+        ],
+        [
+          43941,
+          -36.98
+        ],
+        [
+          46342,
+          89.24
+        ],
+        [
+          46343,
+          89.53
+        ]
+      ],
+      "fullRows": 9547
+    },
+    "RBRTE": {
+      "headers": [
+        [
+          "Back to Contents",
+          "Data 1: Europe Brent Spot Price FOB (Dollars per Barrel)"
+        ],
+        [
+          "Sourcekey",
+          "RBRTE"
+        ],
+        [
+          "Date",
+          "Europe Brent Spot Price FOB (Dollars per Barrel)"
+        ]
+      ],
+      "rows": [
+        [
+          31917,
+          18.63
+        ],
+        [
+          31918,
+          18.45
+        ],
+        [
+          46342,
+          92.9
+        ],
+        [
+          46343,
+          92.94
+        ]
+      ],
+      "fullRows": 9132
+    }
+  }
+}

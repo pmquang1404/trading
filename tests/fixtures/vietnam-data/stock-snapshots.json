@@ -1,0 +1,52 @@
+{
+  "FPT": {
+    "Symbol": "FPT",
+    "LastTradeDate": "/Date(-62135596800000)/",
+    "Price": 44.7,
+    "RefPrice": 43.5,
+    "Volume": 12081900,
+    "OpenPrice": 43.8,
+    "HighPrice": 45.3,
+    "LowPrice": 43.75
+  },
+  "SSI": {
+    "Symbol": "SSI",
+    "LastTradeDate": "/Date(-62135596800000)/",
+    "Price": 19,
+    "RefPrice": 18.9,
+    "Volume": 12164200,
+    "OpenPrice": 19.05,
+    "HighPrice": 19.2,
+    "LowPrice": 18.9
+  },
+  "VCI": {
+    "Symbol": "VCI",
+    "LastTradeDate": "/Date(1795764705684)/",
+    "Price": 18.6,
+    "RefPrice": 18.45,
+    "Volume": 5248900,
+    "OpenPrice": 18.6,
+    "HighPrice": 18.75,
+    "LowPrice": 18.45
+  },
+  "PVS": {
+    "Symbol": "PVS",
+    "LastTradeDate": "/Date(-62135596800000)/",
+    "Price": 27.5,
+    "RefPrice": 25,
+    "Volume": 5089000,
+    "OpenPrice": 25.1,
+    "HighPrice": 27.5,
+    "LowPrice": 24.6
+  },
+  "ACV": {
+    "Symbol": "ACV",
+    "LastTradeDate": "/Date(1795764700587)/",
+    "Price": 35.3,
+    "RefPrice": 35.6,
+    "Volume": 320900,
+    "OpenPrice": 35.2,
+    "HighPrice": 35.8,
+    "LowPrice": 35.1
+  }
+}

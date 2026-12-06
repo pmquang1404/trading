@@ -1,0 +1,4 @@
+interface:
+  display_name: "SÓNG · Giao diện"
+  short_description: "Màn hình và component theo chuẩn SÓNG"
+  default_prompt: "Dùng $trading-ui để triển khai giao diện theo task, design tokens và hợp đồng dữ liệu của dự án."

@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-27",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "purpose": "Research inventory; not an integration SDK or source entitlement",
+  "runtimeImportAllowed": false,
+  "rawThirdPartyBundlesIncluded": false,
+  "reuseRights": "unverified unless separately documented",
+  "sites": [
+    {
+      "id": "sh",
+      "url": "https://bieudo.shchungkhoan.com/",
+      "evidence": "prior-ui-observation-and-current-http403",
+      "limitations": [
+        "No current HTML or API inventory verified"
+      ]
+    },
+    {
+      "id": "fireant",
+      "url": "https://fireant.vn/",
+      "evidence": "static-client",
+      "limitations": [
+        "Dashboard HTTP403",
+        "No authenticated REST or hub session"
+      ]
+    },
+    {
+      "id": "cafef",
+      "url": "https://liveboard.cafef.vn",
+      "evidence": "static-client-and-selected-http-probes",
+      "limitations": [
+        "No market WebSocket event trace",
+        "Legacy/commented code distinguished"
+      ]
+    },
+    {
+      "id": "simplize",
+      "url": "https://simplize.vn/co-phieu",
+      "evidence": "static-client-and-selected-http-probes",
+      "limitations": [
+        "Chart and FPT pages HTTP403 in deeper probe",
+        "No WebSocket event trace"
+      ]
+    },
+    {
+      "id": "dnse",
+      "url": "https://entradex.dnse.com.vn/",
+      "evidence": "static-client-and-selected-http-probes",
+      "limitations": [
+        "No account/order calls",
+        "Website endpoints have unverified quota and reuse rights"
+      ]
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "dnse-catalog",
+      "site": "dnse",
+      "capability": "catalog",
+      "method": "GET",
+      "origin": "https://api.dnse.com.vn",
+      "path": "/market-api/tickers",
+      "evidence": "http-verified",
+      "httpStatus": 200,
+      "note": "No credentials in probes; two pages of 5, total2142 across asset types; symbolFPT returns1",
+      "sourceIds": [
+        "DN_CLIENT",
+        "DN_PUBLIC_CONFIG"
+      ]
+    },
+    {
+      "id": "dnse-suggest",
+      "site": "dnse",
+      "capability": "search",
+      "method": "POST",
+      "origin": "https://api.dnse.com.vn",
+      "path": "/market-api/tickers/_suggest_all",
+      "evidence": "http-verified",
+      "httpStatus": 200,
+      "note": "Read-only body {text:FPT}; includes warrants; not get-all",
+      "sourceIds": [
+        "DN_CLIENT"
+      ]
+    },
+    {
+      "id": "dnse-history",
+      "site": "dnse",
+      "capability": "ohlcv",
+      "method": "GET",
+      "origin": "https://api.dnse.com.vn",
+      "path": "/chart-api/v2/ohlcs/{kind}",
+      "evidence": "http-verified-in-earlier-survey",
+      "httpStatus": 200,
+      "note": "stock/index sampled; global-index branch only static",
+      "sourceIds": [
+        "DN_CLIENT",
+        "DN_PUBLIC_CONFIG"
+      ]
+    },
+    {
+      "id": "dnse-price-query",
+      "site": "dnse",
+      "capability": "quote-snapshot",
+      "method": null,
+      "origin": "https://api.dnse.com.vn",
+      "path": "/price-api/query",
+      "evidence": "static-client",
+      "httpStatus": null,
+      "note": "Client service reference; method/schema not validated",
+      "sourceIds": [
+        "DN_CLIENT",
+        "DN_PUBLIC_CONFIG"
+      ]
+    },
+    {
+      "id": "dnse-public-stream",
+      "site": "dnse",
+      "capability": "market-stream",
+      "method": null,
+      "origin": "wss://datafeed-krx.dnse.com.vn",
+      "path": "/wss",
+      "evidence": "static-client",
+      "httpStatus": null,
+      "note": "Configured website socket; not connected, not the official OpenAPI contract",
+      "sourceIds": [
+        "DN_PUBLIC_CONFIG",
+        "DN_CLIENT"
+      ]
+    },
+    {
+      "id": "dnse-other-stream",
+      "site": "dnse",
+      "capability": "other-business-stream",
+      "method": null,
+      "origin": "wss://realtime-krx.dnse.com.vn",
+      "path": "/wss",
+      "evidence": "static-client",
+      "httpStatus": null,
+      "note": "Configured second socket; payload and authorization unverified",
+      "sourceIds": [
+        "DN_PUBLIC_CONFIG"
+      ]
+    },
+    {
+      "id": "dnse-chart-storage",
+      "site": "dnse",
+      "capability": "chart-layout",
+      "method": null,
+      "origin": "https://api.dnse.com.vn",
+      "path": "/chart-storage-api",
+      "evidence": "static-client",
+      "httpStatus": null,
+      "note": "Base URL only; no private layouts fetched",
+      "sourceIds": [
+        "DN_PUBLIC_CONFIG"
+      ]
+    },
+    {
+      "id": "dnse-official-instruments",
+      "site": "dnse",
+      "capability": "catalog",
+      "method": "GET",
+      "origin": "https://openapi.dnse.com.vn",
+      "path": "/market/instruments",
+      "evidence": "http-verified",
+      "httpStatus": 401,
+      "note": "X-API-Key required; different from website catalog",
+      "sourceIds": []
+    },
+    {
+      "id": "dnse-official-stream",
+      "site": "dnse",
+      "capability": "market-stream",
+      "method": null,
+      "origin": "wss://ws-openapi.dnse.com.vn",
+      "path": null,
+      "evidence": "official-docs",
+      "httpStatus": null,
+      "note": "Not connected or implemented in SONG",
+      "sourceIds": []
+    },
+    {
+      "id": "fireant-search",
+      "site": "fireant",
+      "capability": "search",
+      "method": "GET",
+      "origin": "https://restv2.fireant.vn",
+      "path": "/symbols/search",
+      "evidence": "http-verified",
+      "httpStatus": 401,
+      "note": "No Authorization in probe; hub SearchSymbols also exists in client",
+      "sourceIds": [
+        "FA_CLIENT"
+      ]
+    },
+    {
+      "id": "fireant-profile",
+      "site": "fireant",
+      "capability": "fundamentals",
+      "method": "GET",
+      "origin": "https://restv2.fireant.vn",
+      "path": "/symbols/{symbol}/profile",
+      "evidence": "static-client",
+      "httpStatus": null,
+      "note": "Related routes fundamental/financial-reports, unprobed",
+      "sourceIds": [
+        "FA_CLIENT"
+      ]
+    },
+    {
+      "id": "fireant-hub-history",
+      "site": "fireant",
+      "capability": "ohlcv",
+      "method": "hub-invoke",
+      "origin": null,
+      "path": null,
+      "evidence": "static-client",
+      "httpStatus": null,
+      "note": "GetBars/GetIntradayBars; host supplied to connector; no session",
+      "sourceIds": [
+        "FA_CLIENT"
+      ]
+    },
+    {
+      "id": "fireant-hub-quotes",
+      "site": "fireant",
+      "capability": "market-stream",
+      "method": "hub-invoke",
+      "origin": null,
+      "path": null,
+      "evidence": "static-client",
+      "httpStatus": null,
+      "note": "SubscribeQuotes/UnsubscribeQuotes, SubscribeTrades/UnsubscribeTrades; SignalR+MessagePack",
+      "sourceIds": [
+        "FA_CLIENT"
+      ]
+    },
+    {
+      "id": "simplize-search",
+      "site": "simplize",
+      "capability": "search",
+      "method": "GET",
+      "origin": "https://api2.simplize.vn",
+      "path": "/api/search/company/suggestions",
+      "evidence": "http-verified",
+      "httpStatus": 200,
+      "note": "15 suggestions without query; pagination/full catalog not established",
+      "sourceIds": [
+        "SZ_CLIENT"
+      ]
+    },
+    {
+      "id": "simplize-quotes",
+      "site": "simplize",
+      "capability": "quote-snapshot",
+      "method": "GET",
+      "origin": "https://api2.simplize.vn",
+      "path": "/api/company/se/market/tickers",
+      "evidence": "http-verified",
+      "httpStatus": 403,
+      "note": "Cloudflare response; no circumvention",
+      "sourceIds": [
+        "SZ_CLIENT"
+      ]
+    },
+    {
+      "id": "simplize-overview-history",
+      "site": "simplize",
+      "capability": "price-history",
+      "method": "GET",
+      "origin": "https://api2.simplize.vn",
+      "path": "/api/historical/prices/chart",
+      "evidence": "static-client",
+      "httpStatus": null,
+      "note": "ticker/period/optional type in client",
+      "sourceIds": [
+        "SZ_CLIENT"
+      ]
+    },
+    {
+      "id": "simplize-ohlcv",
+      "site": "simplize",
+      "capability": "ohlcv",
+      "method": null,
+      "origin": "https://api2.simplize.vn",
+      "path": "/api/historical/prices/ohlcv",
+      "evidence": "static-client",
+      "httpStatus": null,
+      "note": "Method/query/schema unverified",
+      "sourceIds": [
+        "SZ_CLIENT"
+      ]
+    },
+    {
+      "id": "simplize-company",
+      "site": "simplize",
+      "capability": "fundamentals",
+      "method": "GET",
+      "origin": "https://api2.simplize.vn",
+      "path": "/api/company/summary/{ticker}",
+      "evidence": "static-client",
+      "httpStatus": null,
+      "note": "Separate from quote refresh",
+      "sourceIds": [
+        "SZ_CLIENT"
+      ]
+    },
+    {
+      "id": "simplize-stream",
+      "site": "simplize",
+      "capability": "market-stream",
+      "method": null,
+      "origin": "wss://stream2.simplize.vn",
+      "path": "/ws",
+      "evidence": "static-client",
+      "httpStatus": null,
+      "note": "STOCK_RETIME_LIST sub/unsub, shared params references; no handshake performed",
+      "sourceIds": [
+        "SZ_CLIENT"
+      ]
+    },
+    {
+      "id": "cafef-catalog",
+      "site": "cafef",
+      "capability": "catalog",
+      "method": "GET",
+      "origin": "https://cafefnew.mediacdn.vn",
+      "path": "/Search/company.json",
+      "evidence": "http-verified",
+      "httpStatus": 200,
+      "note": "3133 profiles incl OTC/ETF; no-store header observed",
+      "sourceIds": [
+        "CF_SCREENER"
+      ]
+    },
+    {
+      "id": "cafef-header-snapshot",
+      "site": "cafef",
+      "capability": "quote-snapshot",
+      "method": "GET",
+      "origin": "https://cafef.vn",
+      "path": "/du-lieu/Ajax/PageNew/RealtimePricesHeader.ashx",
+      "evidence": "http-verified",
+      "httpStatus": 200,
+      "note": "symbols=FPT;SSI; two samples changed volume, no latency SLA",
+      "sourceIds": [
+        "CF_HEADER_CLIENT"
+      ]
+    },
+    {
+      "id": "cafef-board-snapshot",
+      "site": "cafef",
+      "capability": "quote-snapshot",
+      "method": "GET",
+      "origin": "https://liveboard.cafef.vn",
+      "path": "/ajax/ajaxliveboard.ashx",
+      "evidence": "static-client",
+      "httpStatus": null,
+      "note": "floorcode parameter; GetAPI called for initial/reconcile path",
+      "sourceIds": [
+        "CF_BOARD_CLIENT",
+        "CF_BOARD_PAGE"
+      ]
+    },
+    {
+      "id": "cafef-signalr",
+      "site": "cafef",
+      "capability": "market-stream",
+      "method": "hub-invoke",
+      "origin": "https://realtime.cafef.vn",
+      "path": "/hub/priceshub",
+      "evidence": "static-client",
+      "httpStatus": null,
+      "note": "JoinChannel and RealtimePrice; HTML initializes client; no handshake performed",
+      "sourceIds": [
+        "CF_SIGNALR_CLIENT",
+        "CF_BOARD_PAGE"
+      ]
+    },
+    {
+      "id": "cafef-graphql",
+      "site": "cafef",
+      "capability": "statistics",
+      "method": "POST",
+      "origin": "https://msh-pcdata.cafef.vn",
+      "path": "/graphql/",
+      "evidence": "static-client",
+      "httpStatus": null,
+      "note": "Some query fetch paths; one old subscription block is commented, not marked active",
+      "sourceIds": [
+        "CF_BOARD_CLIENT"
+      ]
+    },
+    {
+      "id": "cafef-history",
+      "site": "cafef",
+      "capability": "price-history",
+      "method": null,
+      "origin": "https://cafef.vn",
+      "path": "/du-lieu/Ajax/PriceHistory/PriceHistory.ashx",
+      "evidence": "static-client",
+      "httpStatus": null,
+      "note": "History reference in chart client; parameters not validated",
+      "sourceIds": [
+        "CF_CHART_CLIENT"
+      ]
+    },
+    {
+      "id": "cafef-valuation",
+      "site": "cafef",
+      "capability": "valuation",
+      "method": "GET",
+      "origin": "https://cafef.vn",
+      "path": "/du-lieu/Ajax/PageNew/FinanceData/GetDataChartPE.ashx",
+      "evidence": "http-verified-and-opt-in-existing-adapter",
+      "httpStatus": 200,
+      "note": "Existing VNINDEX-only experimental adapter; asOf remains unknown",
+      "sourceIds": []
+    }
+  ],
+  "patterns": [
+    {
+      "site": "fireant",
+      "kind": "render-batch",
+      "milliseconds": 33,
+      "evidence": "static-client",
+      "note": "Callback flush; not API polling"
+    },
+    {
+      "site": "fireant",
+      "kind": "subscribe-coalescing",
+      "milliseconds": 100,
+      "evidence": "static-client"
+    },
+    {
+      "site": "fireant",
+      "kind": "unsubscribe-grace",
+      "milliseconds": 5000,
+      "evidence": "static-client"
+    },
+    {
+      "site": "simplize",
+      "kind": "subscription-message-queue",
+      "milliseconds": 100,
+      "evidence": "static-client"
+    },
+    {
+      "site": "simplize",
+      "kind": "ping-schedule",
+      "milliseconds": 60000,
+      "evidence": "static-client"
+    },
+    {
+      "site": "simplize",
+      "kind": "reconnect-delay",
+      "milliseconds": 2000,
+      "evidence": "static-client"
+    },
+    {
+      "site": "cafef",
+      "kind": "snapshot-reconcile",
+      "milliseconds": 30000,
+      "evidence": "static-client",
+      "note": "Configured default for supported board views; not provider SLA"
+    }
+  ],
+  "proofPath": "artifacts/local/reference-websites-2026-11-27.json"
+}

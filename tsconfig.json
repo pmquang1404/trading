@@ -1,0 +1,22 @@
+{
+  "extends": "./apps/web/tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": [
+        "./apps/web/src/*"
+      ],
+      "@project/*": [
+        "./*"
+      ]
+    }
+  },
+  "include": [
+    "tests/**/*.ts",
+    "scripts/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "archive",
+    "apps/web/.next"
+  ]
+}
