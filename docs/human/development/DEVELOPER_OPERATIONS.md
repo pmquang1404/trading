@@ -211,6 +211,8 @@ Ngày06/12/2026, deploy đầu tiên thất bại ở bước TypeScript khi dù
 
 Kiểm tra sau deploy: trang `/portfolios/personal`, `/market`, `/charts`, các file `/chart-engine/`, tải `/api/documents?id=portfolio-home` và phản hồi API. Build thành công không chứng minh nguồn dữ liệu realtime hoặc Safari/iPhone đều đã được kiểm thử.
 
+Production được kiểm tra ngày06/12/2026 tại [SÓNG online](https://web-alpha-rust-19.vercel.app). Đã thêm riêng môi trường Production các cấu hình DNSE_EXPERIMENTAL_ENABLED=true, CAFEF_EXPERIMENTAL_ENABLED=true, VN_TRADING_EXPERIMENTAL_ENABLED=true, VN_TRADING_SOURCE=dnse và redeploy; đây là các cờ thử nghiệm công khai khớp local, không phải khóa broker. Defaults trong repo và môi trường khác giữ nguyên. Lần kiểm này có10mãVN trả giá, chartFPT có nến/khối lượng trên Safari; timestampVN mới nhất04/12, không chứng minh realtime trong phiên. Dùng domainproduction để chia sẻ; branchalias có thể yêu cầu đăng nhập Vercel, trangloginHTML200 không là phản hồi API thành công.
+
 Default npm start đang bind127.0.0.1:3000. Hạ tầng container/proxy quản lý cổng có thể yêu cầu0.0.0.0 hoặc cổng động; dùng lệnh Next trực tiếp phù hợp thay vì hy vọng biến PORT thắng flag3000 đã hardcode.
 
 Ví dụ listener0.0.0.0:8080, sau khi build:

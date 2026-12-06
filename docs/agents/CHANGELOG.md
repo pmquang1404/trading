@@ -10,6 +10,7 @@ Mỗi mục ghi: ngày và phạm vi, hành vi thay đổi, file/module chính, 
 - Thêm `apps/web/vercel.json` với install `npm ci --include=dev` và pipeline build gốc qua `cd ../..`. Chuyển khai báo TS/@types vào app workspace, giữ versions/lockfile. Không skip typecheck hoặc commit bundle chart sinh.
 - Next trace đưa17Markdown whitelist vào function `/api/documents`; không đổi endpoint/allowlist hoặc đưa env lên repo. Module map, UI architecture và human operations đồng bộ. Không có ADR provider/migration vì ranh giới dữ liệu không đổi.
 - Cài mới từ source không `.env.local`/node_modules/buildoutput với `npm ci --include=dev --offline`, build và TypeScript PASS; trace đủ17file. Check/typecheck PASS. Production và browser được ghi riêng trong [bàn giao](history/VERCEL_DEPLOY_HANDOFF.md).
+- Fixcommit0ad65b2 push/deploy Ready; Production được thêm4config công khai khớp opt-in local rồi redeploy, không chép secret/envfile hoặc đổi defaultrepo. Domainpublic phục vụ API/asset/Markdown đúng loại, IDdocs ngoài whitelist404;10mãVN có giá, VNINDEX6349nến, SafariFPT có nến/volume. Snapshotstale và valuationasOfnull vẫn giữ; chưa chứng minh realtime. Chi tiết/timestamp/proof trong bàn giao.
 
 ## 05/12/2026 — Khoảng cách và thứ bậc giao diện
 

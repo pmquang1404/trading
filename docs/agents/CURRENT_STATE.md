@@ -1,6 +1,6 @@
 # Trạng thái hiện tại để tiếp quản
 
-Cập nhật code/UI và tài liệu ngày **05/12/2026**; build/typecheck/76domain tests và kiểm tra browser viewport đã chạy ngày này. Lần kiểm chứng toàn bộ module API VN được ghi nhận gần nhất: **27/11/2026**. Browser UI ngày05/12 có đọc dữ liệu thật, không là audit độ trễ/quota hoặc nghiệm thu realtime.
+Cập nhật build/deploy và tài liệu ngày **06/12/2026**; build/typecheck/check và smoke production/Safari đã chạy ngày này. 76domain tests và QA viewport ngày05/12 là bằng chứng riêng. Kiểm chứng toàn bộ module API VN gần nhất **27/11/2026**; smoke production06/12 chỉ là các endpoint đại diện, không audit độ trễ/quota hoặc nghiệm thu realtime.
 
 ## Bắt đầu một phiên làm việc
 
@@ -26,7 +26,7 @@ History và research là tài liệu có thời điểm, không là nguồn cấ
 
 ## Khả năng đã có trong code
 
-- Build Vercel06/12: `apps/web/vercel.json` chạy install/build từ monorepo root có devDependencies, TS/@types thuộc app workspace; trace tải tài liệu theo whitelist. Cài mới khôngenv/buildoutput và build đã PASS. Trạng thái deploy/browser production xem [bàn giao](history/VERCEL_DEPLOY_HANDOFF.md), không suy kết quả local thành production.
+- Build Vercel06/12: `apps/web/vercel.json` chạy install/build từ monorepo root có devDependencies, TS/@types thuộc app workspace; trace tải tài liệu theo whitelist. Cài mới khôngenv/buildoutput và build PASS; fixcommit0ad65b2 đã push/deploy. [Production](https://web-alpha-rust-19.vercel.app) phục vụ, SafariFPT có nến/volume,10mãVN có giá;4config opt-in được thêm riêng Production khớp local, repo defaults giữfalse. Xem [bàn giao](history/VERCEL_DEPLOY_HANDOFF.md), không coi giá phiên04/12 là realtime ngày06/12.
 - UI rhythm05/12: tiêu đề trang/khối/mã tài sản tách cấp, `InstrumentHeading` tách mã và tên; khoảng cách dùng `tokens.rhythm`. Đoạn giải thích16px cả mobile, quản lý watchlist mở khi cần. Market/Charts/Portfolio giữ chart trong viewport; [bàn giao UI](history/UI_RHYTHM_HANDOFF.md).
 - Trang vào `/` là **Danh mục của tôi**. Số dư/cash local version2 giữ nguyên; grouped view có NAV/P&L, phần định giá thiếu, tỷ trọng gồm tiền mặt và chart giá1năm/đường vốn hiện tại. `config/portfolio.ts` và [spec](design/PORTFOLIO_HOME_SPEC.md) là điểm custom. Input bổ sung khác sửa tổng số dư; bỏ có undo. [Bàn giao](history/PORTFOLIO_HOME_HANDOFF.md).
 
