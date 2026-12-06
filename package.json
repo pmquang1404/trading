@@ -25,14 +25,10 @@
     "verify:vn": "node --env-file=apps/web/.env.local --import tsx scripts/verify-vn.ts"
   },
   "devDependencies": {
-    "@types/node": "^20.19.0",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "esbuild": "0.28.2",
     "prettier": "3.10.1",
-    "tsx": "^4.20.0",
-    "typescript": "^5.9.0"
+    "tsx": "^4.20.0"
   }
 }

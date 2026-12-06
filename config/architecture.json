@@ -177,5 +177,15 @@
     "chartLegends": "src/chart-engine/frame.ts + locale.ts -> chart:build; label/value separators and token margins",
     "guidance": "docs/agents/design/DESIGN_SYSTEM.md; docs/human/development/CUSTOMIZATION.md",
     "scope": "Presentation only; provider/data/money/storage contracts unchanged"
+  },
+  "deployment": {
+    "vercelRootDirectory": "apps/web",
+    "includeOutsideRoot": true,
+    "configuration": "apps/web/vercel.json",
+    "install": "cd ../.. && npm ci --include=dev",
+    "build": "cd ../.. && npm run build",
+    "documentationTrace": "next.config.ts -> config/documentation.ts whitelist -> /api/documents",
+    "guide": "docs/human/development/DEVELOPER_OPERATIONS.md",
+    "handoff": "docs/agents/history/VERCEL_DEPLOY_HANDOFF.md"
   }
 }

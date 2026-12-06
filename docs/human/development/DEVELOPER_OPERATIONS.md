@@ -198,6 +198,19 @@ Không mặc định gói hosting miễn phí sẽ đủ timeout, outbound netwo
 
 Nếu nền tảng yêu cầu root=apps/web, phải bảo đảm vẫn có quyền dùng file ngoài app (config/contracts/docs/scripts/lockfile) và chạy script build gốc đúng cách. Không để auto-detect gọi chỉ `next build` trong app rồi bỏ qua bước tạo bundle chart.
 
+#### Vercel — cấu hình của dự án
+
+Đặt Root Directory=`apps/web`, Framework Preset=`Next.js`, bật **Include files outside the root directory in the Build Step**. Giữ Output Directory mặc định của Next.js. `apps/web/vercel.json` định nghĩa:
+
+- Install: `cd ../.. && npm ci --include=dev` để cài từ lockfile gốc, có cả công cụ build.
+- Build: `cd ../.. && npm run build` để sinh theme/layout, bundle chart rồi mới build Next.
+
+Không đặt override trên dashboard trái với file này. TypeScript và các gói `@types` được khai báo tại workspace app; `esbuild` ở gốc phục vụ chart. Không bỏ qua typecheck để né lỗi thiếu dependency. `next.config.ts` dùng danh sách `config/documentation.ts` để đưa đúng17Markdown được công bố vào function tải tài liệu; thêm tài liệu vào whitelist sẽ cập nhật trace ở lần build sau.
+
+Ngày06/12/2026, deploy đầu tiên thất bại ở bước TypeScript khi dùng lệnh build mặc định trong app. Đã kiểm tra bản sửa bằng cài mới không có `.env.local` và không có build output cũ. Khi deploy, môi trường Vercel vẫn cần cấu hình opt-in dữ liệu theo hướng dẫn; env trên máy không tự được đưa lên Git hoặc Vercel. Không bật nguồn chỉ để làm build thành công.
+
+Kiểm tra sau deploy: trang `/portfolios/personal`, `/market`, `/charts`, các file `/chart-engine/`, tải `/api/documents?id=portfolio-home` và phản hồi API. Build thành công không chứng minh nguồn dữ liệu realtime hoặc Safari/iPhone đều đã được kiểm thử.
+
 Default npm start đang bind127.0.0.1:3000. Hạ tầng container/proxy quản lý cổng có thể yêu cầu0.0.0.0 hoặc cổng động; dùng lệnh Next trực tiếp phù hợp thay vì hy vọng biến PORT thắng flag3000 đã hardcode.
 
 Ví dụ listener0.0.0.0:8080, sau khi build:

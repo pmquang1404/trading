@@ -4,6 +4,13 @@ Mục mới đặt trên cùng. Đây là ghi nhận implementation/quyết đ�
 
 Mỗi mục ghi: ngày và phạm vi, hành vi thay đổi, file/module chính, lý do, hợp đồng hoặc migration, kiểm chứng có ngày, giới hạn và việc cần tiếp nhận. Có commit/version thật thì dẫn lại; không tự tạo commit hash. Không ghi secrets, vị thế cá nhân hoặc raw response nhạy cảm.
 
+## 06/12/2026 — Sửa pipeline triển khai Vercel
+
+- Log Vercel production của commit192e765 báo thiếu TypeScript/@types sau compile; rootapp=`apps/web`, build mặc định chỉ chạy Next. Đây là lỗi build, chưa phải lỗi rendering Safari.
+- Thêm `apps/web/vercel.json` với install `npm ci --include=dev` và pipeline build gốc qua `cd ../..`. Chuyển khai báo TS/@types vào app workspace, giữ versions/lockfile. Không skip typecheck hoặc commit bundle chart sinh.
+- Next trace đưa17Markdown whitelist vào function `/api/documents`; không đổi endpoint/allowlist hoặc đưa env lên repo. Module map, UI architecture và human operations đồng bộ. Không có ADR provider/migration vì ranh giới dữ liệu không đổi.
+- Cài mới từ source không `.env.local`/node_modules/buildoutput với `npm ci --include=dev --offline`, build và TypeScript PASS; trace đủ17file. Check/typecheck PASS. Production và browser được ghi riêng trong [bàn giao](history/VERCEL_DEPLOY_HANDOFF.md).
+
 ## 05/12/2026 — Khoảng cách và thứ bậc giao diện
 
 - Chuẩn hóa `tokens.rhythm`, font workspace/mobile và `InstrumentHeading`; tách mã, tên tài sản, giá, trạng thái và nút. Đoạn giải thích giữ16px cả mobile; nhãn/giá trị có khoảng riêng. Source CSS giữ cơ chế flex theo viewport, không tăng chiều cao tối thiểu của chart.

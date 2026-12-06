@@ -26,6 +26,7 @@ History và research là tài liệu có thời điểm, không là nguồn cấ
 
 ## Khả năng đã có trong code
 
+- Build Vercel06/12: `apps/web/vercel.json` chạy install/build từ monorepo root có devDependencies, TS/@types thuộc app workspace; trace tải tài liệu theo whitelist. Cài mới khôngenv/buildoutput và build đã PASS. Trạng thái deploy/browser production xem [bàn giao](history/VERCEL_DEPLOY_HANDOFF.md), không suy kết quả local thành production.
 - UI rhythm05/12: tiêu đề trang/khối/mã tài sản tách cấp, `InstrumentHeading` tách mã và tên; khoảng cách dùng `tokens.rhythm`. Đoạn giải thích16px cả mobile, quản lý watchlist mở khi cần. Market/Charts/Portfolio giữ chart trong viewport; [bàn giao UI](history/UI_RHYTHM_HANDOFF.md).
 - Trang vào `/` là **Danh mục của tôi**. Số dư/cash local version2 giữ nguyên; grouped view có NAV/P&L, phần định giá thiếu, tỷ trọng gồm tiền mặt và chart giá1năm/đường vốn hiện tại. `config/portfolio.ts` và [spec](design/PORTFOLIO_HOME_SPEC.md) là điểm custom. Input bổ sung khác sửa tổng số dư; bỏ có undo. [Bàn giao](history/PORTFOLIO_HOME_HANDOFF.md).
 

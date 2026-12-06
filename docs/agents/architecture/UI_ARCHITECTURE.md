@@ -1,5 +1,9 @@
 # Kiến trúc frontend đang áp dụng
 
+## Build Vercel — 06/12/2026
+
+Vercel root=`apps/web`, include outside-root enabled. `apps/web/vercel.json` cài lockfile gốc có devDependencies và gọi pipeline build gốc; không dùng chỉ `next build` vì assets chart ignored được sinh trước Next. TS/@types khai báo ở workspace app thay vì chỉ root để framework nhận đúng dependency. `next.config.ts.outputFileTracingIncludes` cho `/api/documents` lấy đường dẫn từ whitelist, không đưa env hoặc danh mục cá nhân vào artifact. Không thay API/provider/UI/storage hoặc yêu cầu quyền tổ chức. Hướng dẫn vận hành ở [human operations](../../human/development/DEVELOPER_OPERATIONS.md), bằng chứng ở [bàn giao](../history/VERCEL_DEPLOY_HANDOFF.md).
+
 ## Search và stock snapshot bổ sung 27/11/2026
 
 AppShell giữ search các mã đã hỗ trợ, thêm VietnamCatalogSearch → `/api/instruments` (300ms debounce/abort). Chọn một stock mở metadata và StockTradingSummary → `/api/market/trading`, poll30svisible, response theo ID không giữ kết quả mã trước. Chart CTA chỉ khi chartSupported, chưa nhận dynamicID vào watchlist/portfolio/chart config. MarketScreen cũng hiển thị StockTradingSummary cho stockVN, tách với SessionOverview closed và VNINDEXvaluation. Nguồn/config kỹ thuật ở Docs; UI giữ timestamp/volumeCP/không gán unknownasOf thành hôm nay. Chi tiết [runtime VN](../../human/data/VN_DATA_RUNTIME.md).
